@@ -1,44 +1,205 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>EGR 404 Mood Music SMS</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      color: #1f2328;
+      background: #ffffff;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+    h1 { font-size: 1.75rem; margin-bottom: 0.25rem; }
+    h2 {
+      font-size: 1.3rem;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #d0d7de;
+    }
+    h3 { font-size: 1.05rem; margin-top: 1.25rem; }
+    nav a { margin-right: 1rem; }
+    .updated { color: #59636e; font-size: 0.9rem; }
+    .disclosure {
+      background: #f6f8fa;
+      border-left: 4px solid #0969da;
+      padding: 0.75rem 1rem;
+    }
+    code {
+      background: #f6f8fa;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
   <h1>EGR 404 Mood Music</h1>
-
-  <h2>SMS Sign-Up</h2>
   <p>
-    Users can choose to receive music recommendations by texting
-    JOIN to the EGR 404 Mood Music phone number.
-    After receiving the opt-in message, users must reply YES
-    to confirm enrollment. Users can then text a mood or music
-    preference to receive recommendations.
+    EGR 404 Mood Music is an educational SMS project for the course
+    EGR 404: Building Tools with Generative AI. Text a mood or music
+    preference and receive song recommendations from Spotify.
+  </p>
+  <nav>
+    <a href="#sign-up">SMS Sign-Up</a>
+    <a href="#privacy-policy">Privacy Policy</a>
+    <a href="#terms">Terms &amp; Conditions</a>
+  </nav>
+  <p class="updated">Last updated: December 4, 2026</p>
+
+  <!-- ================================================================== -->
+  <h2 id="sign-up">SMS Sign-Up Instructions</h2>
+  <p>Sign-up uses a two-step (double) opt-in. You will not receive music
+    recommendations until you complete both steps.</p>
+  <ol>
+    <li>
+      <strong>Request enrollment:</strong> text <code>JOIN</code> to the
+      EGR 404 Mood Music Twilio phone number. You will receive this reply:
+      <p class="disclosure">
+        EGR 404 Mood Music: You're opting in to receive music recommendations
+        by SMS, one reply per mood you text. Msg &amp; data rates may apply.
+        Reply YES to confirm. Text STOP to unsubscribe or HELP for help.
+      </p>
+    </li>
+    <li>
+      <strong>Confirm:</strong> reply <code>YES</code>. You will receive a
+      message confirming that you are subscribed.
+    </li>
+    <li>
+      <strong>Request music:</strong> text a mood or genre, such as
+      &ldquo;chill study music&rdquo; or &ldquo;upbeat workout&rdquo;,
+      to receive up to five song suggestions with Spotify links.
+    </li>
+  </ol>
+  <p>
+    Replying <code>YES</code> without first texting <code>JOIN</code> does
+    not enroll you. If you text a mood before confirming, you will only
+    receive instructions on how to sign up, not music recommendations.
   </p>
   <p>
-    Message frequency: one response per music request.
-    Message and data rates may apply. Consent is not a condition
-    of purchase.
+    <strong>Message frequency:</strong> you receive one reply per music
+    request. EGR 404 Mood Music only replies to messages you send; it does
+    not send recurring, promotional, or marketing messages.
   </p>
-  <p>Reply STOP to unsubscribe or HELP for assistance.</p>
+  <p class="disclosure">
+    Message and data rates may apply. Reply STOP to unsubscribe or HELP
+    for help.
+  </p>
+  <p>Consent to receive messages is not a condition of any purchase.</p>
 
+  <!-- ================================================================== -->
   <h2 id="privacy-policy">Privacy Policy</h2>
   <p>
-    This educational project uses a phone number and message
-    content to provide requested music recommendations.
-    Information is used only to operate the SMS service.
-    We do not sell or share your SMS opt-in data or personal
-    information with third parties for marketing purposes.
+    This Privacy Policy applies to the EGR 404 Mood Music SMS service, an
+    educational project.
   </p>
 
-  <h2 id="terms">Terms and Conditions</h2>
+  <h3>Information we process</h3>
+  <ul>
+    <li><strong>Your phone number</strong>, to know who to reply to and to
+      track whether you have opted in, are pending confirmation, or have
+      opted out.</li>
+    <li><strong>The text of the messages you send</strong>, to understand
+      your request and generate music recommendations.</li>
+  </ul>
+
+  <h3>How we use it</h3>
   <p>
-    By opting in, users agree to receive SMS responses for
-    music recommendations. Message and data rates may apply.
-    Reply STOP to unsubscribe or HELP for assistance.
-    Message frequency depends on user requests.
+    Phone numbers and message content are used only to operate the SMS
+    service: to manage your opt-in and opt-out status and to respond to
+    your music requests.
   </p>
+
+  <h3>Service providers that process messages</h3>
+  <ul>
+    <li><strong>Twilio</strong> delivers SMS messages between your phone
+      and the service, so it handles your phone number and message
+      content.</li>
+    <li><strong>OpenAI</strong> receives the text of your music request
+      to turn it into a short music search phrase. Your phone number is
+      not sent to OpenAI.</li>
+    <li><strong>Spotify</strong> receives a short search phrase based on
+      your message (or, if the OpenAI step is unavailable, the beginning
+      of your message text) to find matching songs. Your phone number is
+      not sent to Spotify.</li>
+  </ul>
+  <p>
+    These providers handle data under their own privacy policies.
+  </p>
+
+  <h3>Storage</h3>
+  <p>
+    The service keeps your sign-up status (pending or subscribed) only in
+    the running server's memory, and it is cleared whenever the server
+    restarts. If that happens, you need to text JOIN and reply YES again
+    before receiving recommendations. The service does not save the
+    content of your messages.
+  </p>
+
+  <h3>Sharing</h3>
+  <p class="disclosure">
+    We do not sell or share your SMS opt-in data or personal information
+    with third parties for marketing purposes.
+  </p>
+
+  <h3>Brand</h3>
+  <p>
+    SMS messages for this service are sent under the brand
+    <strong>EGR 404 Mood Music</strong>.
+  </p>
+
+  <!-- ================================================================== -->
+  <h2 id="terms">Terms &amp; Conditions</h2>
+
+  <h3>Service description</h3>
+  <p>
+    EGR 404 Mood Music is an educational SMS service. After you opt in by
+    texting <code>JOIN</code> and replying <code>YES</code>, you can text
+    a mood or music genre and receive one reply with up to five song
+    recommendations and Spotify links per request.
+  </p>
+
+  <h3>Message and data rates</h3>
+  <p class="disclosure">Message and data rates may apply.</p>
+  <p>
+    Message frequency depends on how many requests you send: one reply
+    per music request.
+  </p>
+
+  <h3>Opting out (STOP)</h3>
+  <p>
+    Text <code>STOP</code> at any time to unsubscribe. The words
+    STOPALL, UNSUBSCRIBE, CANCEL, END, and QUIT also work. You will
+    receive one confirmation message and no further recommendations.
+    To sign up again, text <code>JOIN</code> and reply <code>YES</code>.
+    If your carrier or Twilio has blocked messages after you opted out,
+    text <code>START</code> first.
+  </p>
+
+  <h3>Help (HELP)</h3>
+  <p>
+    Text <code>HELP</code> (or <code>INFO</code>) at any time to receive a
+    short message explaining how to use the service, how to sign up, and
+    how to unsubscribe.
+  </p>
+
+  <h3>Not an emergency service</h3>
+  <p>
+    This service only provides music recommendations. It is not an
+    emergency service and cannot contact emergency services. In an
+    emergency, call 911 or your local emergency number.
+  </p>
+
+  <h3>Other terms</h3>
+  <ul>
+    <li>Consent to receive messages is not a condition of any purchase.</li>
+    <li>Carriers are not liable for delayed or undelivered messages.</li>
+    <li>Recommendations are provided as-is for an educational project and
+      may not always match your request.</li>
+  </ul>
 </body>
 </html>
